@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thraveen ❤️ Kamali</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffb6d5,#ffd6e8);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+overflow:hidden;
+}
+
+.container{
+width:90%;
+max-width:500px;
+background:rgba(255,255,255,.25);
+backdrop-filter:blur(20px);
+padding:25px;
+border-radius:25px;
+box-shadow:0 15px 35px rgba(0,0,0,.2);
+text-align:center;
+animation:fade .8s;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+color:#ff2d75;
+margin-bottom:10px;
+}
+
+p{
+color:#444;
+margin-bottom:20px;
+line-height:1.6;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:15px;
+border:none;
+border-radius:15px;
+background:#ff4d88;
+color:#fff;
+font-size:17px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#ff1f66;
+transform:scale(1.03);
+}
+
+.question{
+font-size:20px;
+color:#ff2d75;
+margin-bottom:20px;
+font-weight:bold;
+}
+
+.option{
+background:#fff;
+color:#444;
+padding:12px;
+border-radius:12px;
+margin:10px 0;
+cursor:pointer;
+transition:.3s;
+}
+
+.option:hover{
+background:#ffe3ef;
+}
+
+#quiz{
+display:none;
+}
+
+#letter{
+display:none;
+}
+
+.heart{
+position:fixed;
+font-size:22px;
+animation:float 8s linear infinite;
+opacity:.5;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+}
+100%{
+transform:translateY(-120vh);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="welcome">
+
+<h1>💕 Hi Thraveen 💕</h1>
+
+<p>
+Indha quiz-ku correct answer nu edhuvum illa...
+Un heart-la irundhu varra answer dhaan enakku mukkiyam.
+Ready ah? ❤️
+</p>
+
+<button onclick="startQuiz()">
+Start Quiz 💖
+</button>
+
+</div>
+
+<div id="quiz">
+
+<h2 class="question" id="question"></h2>
+
+<div id="answers"></div>
+
+</div>
+
+<div id="letter"></div>
+
+</div>
+
+<script>
+
+const quiz=[
+
+{
+question:"Enna first paatha appo unakku enna thonuchu? ❤️",
+answers:[
+"Beautiful 😍",
+"Cute 🥹",
+"My Happiness ❤️",
+"Love at First Sight 💕"
+]
+},
+
+{
+question:"En smile-la unakku romba pidicha vishayam? 😊",
+answers:[
+"Everything ❤️",
+"Eyes 👀",
+"Innocence 🥹",
+"Smile itself 💖"
+]
+},
+
+{
+question:"Namma rendu perum marakka mudiyadha memory? 📸",
+answers:[
+"First Chat 💬",
+"First Meet 🌸",
+"First Call 📞",
+"Every Moment ❤️"
+]
+},
+
+{
+question:"Oru word-la naan unakku...? 💕",
+answers:[
+"Home 🏡",
+"My Peace 🤍",
+"My World 🌍",
+"My Everything ❤️"
+]
+},
+
+{
+question:"Life fulla en kooda iruppiya? 🥹",
+answers:[
+"Always ❤️",
+"Forever ♾️",
+"Every Lifetime 💍",
+"Without Doubt 💕"
+]
+};
+  // Continue inside the same script
+
+let currentQuestion = 0;
+
+function startQuiz(){
+
+document.getElementById("welcome").style.display="none";
+document.getElementById("quiz").style.display="block";
+
+loadQuestion();
+
+}
+
+
+function loadQuestion(){
+
+let q = quiz[currentQuestion];
+
+document.getElementById("question").innerHTML = q.question;
+
+let options = "";
+
+q.answers.forEach(function(answer){
+
+options += `
+<div class="option" onclick="nextQuestion()">
+${answer}
+</div>
+`;
+
+});
+
+document.getElementById("answers").innerHTML = options;
+
+}
+
+
+function nextQuestion(){
+
+currentQuestion++;
+
+if(currentQuestion < quiz.length){
+
+loadQuestion();
+
+}
+
+else{
+
+showLetter();
+
+}
+
+}
+
+
+function showLetter(){
+
+document.getElementById("quiz").style.display="none";
+
+document.getElementById("letter").style.display="block";
+
+
+document.getElementById("letter").innerHTML = `
+
+<h1>💌 My Love Letter ❤️</h1>
+
+<p>
+
+Hii Thraveen... ❤️<br><br>
+
+Indha small quiz mudinjiduchu...
+Aana idhu just oru quiz illa,
+namma beautiful memories-a feel panna oru small journey. 🥹<br><br>
+
+
+Nee en life-la vandhadhu romba special.
+Un kooda pesura ovvoru moment-um enakku precious. ❤️<br><br>
+
+
+Nee siricha enakku happiness,
+nee kashtapattal en manasum kashtapadum.
+Un happiness dhaan en happiness. 🤍<br><br>
+
+
+Life-la enna nadandhalum,
+naan un pakkam irukka try pannuven.
+Un dreams, un happiness,
+ellathayum support panna aasai. 💕<br><br>
+
+
+Thank you for being my favourite person.
+Thank you for understanding me,
+caring for me,
+and making my days beautiful. 🌸<br><br>
+
+
+Oru promise... ❤️<br><br>
+
+<b>
+"Endha situation vandhalum,
+namma love-a value panni,
+oruvarukkoruvar support pannuvom."
+</b><br><br>
+
+
+Nee dhaan en happy place. ❤️<br><br>
+
+
+<b>
+Forever yours,<br>
+Kamali ❤️
+</b>
+
+</p>
+
+
+<button onclick="finish()">
+One More Surprise 💖
+</button>
+
+`;
+
+}
+
+
+
+function finish(){
+
+document.getElementById("letter").innerHTML = `
+
+<h1>❤️ Forever Us ❤️</h1>
+
+<p>
+
+Thraveen ❤️ Kamali<br><br>
+
+Two hearts... One beautiful story. ✨<br><br>
+
+Made with love, trust and endless memories. 💕
+
+</p>
+
+<div style="font-size:50px">
+❤️💖❤️
+</div>
+
+`;
+
+}
+
+
+// Floating hearts
+
+setInterval(function(){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.animationDuration=
+(4+Math.random()*5)+"s";
+
+document.body.appendChild(heart);
+
+
+setTimeout(()=>{
+
+heart.remove();
+
+},8000);
+
+
+},500);
+
+
+</script>
+
+</body>
+</html>
+  
